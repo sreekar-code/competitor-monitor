@@ -67,7 +67,7 @@ COMPETITORS = [
     {
         "name": "Zenduty (Xurrent IMR)",
         "emoji": "🔵",
-        "url": "https://zenduty.com/blog",
+        "url": "https://www.xurrent.com/product-updates",
     },
 ]
 
@@ -369,6 +369,9 @@ def extract_updates(html: str) -> list:
             # If the immediately preceding line is a DIFFERENT date, this
             # candidate belongs to that entry, not ours
             if prev_line_date is not None and prev_line_date != d:
+                return False
+            # Skip two-word proper names (author bylines like "Jacob Roscoe")
+            if re.match(r'^[A-Z][a-z]+\s+[A-Z][a-z]+$', c):
                 return False
             return True
 
