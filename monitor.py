@@ -5,6 +5,7 @@ Scrapes competitor changelogs weekly and sends a Telegram digest.
 Schedule: every Monday at 9am via cron.
 """
 
+import os
 import subprocess
 import sys
 import re
@@ -42,8 +43,8 @@ from bs4 import BeautifulSoup  # noqa: E402
 
 
 # ─── Configuration ────────────────────────────────────────────────────────────
-TELEGRAM_BOT_TOKEN = "8745165937:AAE3SZU1HbGHkNVfNaZ6LrbDdPbfQuemCUk"
-TELEGRAM_CHAT_ID = "836506768"
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "8745165937:AAE3SZU1HbGHkNVfNaZ6LrbDdPbfQuemCUk")
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "836506768")
 
 LOOKBACK_DAYS = 7
 
